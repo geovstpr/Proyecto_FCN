@@ -12,13 +12,13 @@ resource "oci_core_internet_gateway" "igw" {
   display_name   = "igw-proyecto"
 }
 
-resource "oci_core_nat_gateway" "nat" {
+# Tablas de rutas
+resource "oci_core_route_table" "private" {
   compartment_id = var.compartment_ocid
   vcn_id         = oci_core_vcn.main.id
-  display_name   = "nat-proyecto"
+  display_name   = "rt-privada"
 }
 
-# Tablas de rutas
 resource "oci_core_route_table" "public" {
   compartment_id = var.compartment_ocid
   vcn_id         = oci_core_vcn.main.id
@@ -27,17 +27,6 @@ resource "oci_core_route_table" "public" {
   route_rules {
     destination       = "0.0.0.0/0"
     network_entity_id = oci_core_internet_gateway.igw.id
-  }
-}
-
-resource "oci_core_route_table" "private" {
-  compartment_id = var.compartment_ocid
-  vcn_id         = oci_core_vcn.main.id
-  display_name   = "rt-privada"
-
-  route_rules {
-    destination       = "0.0.0.0/0"
-    network_entity_id = oci_core_nat_gateway.nat.id
   }
 }
 
