@@ -1,101 +1,88 @@
-# Proyecto FCN – Infraestructura en Oracle Cloud con Terraform
+@'
+# Proyecto FCN - Infraestructura en Oracle Cloud con Terraform
 
 ## 1. Descripción del proyecto
 
-Este proyecto tiene como objetivo desplegar una infraestructura en Oracle Cloud Infrastructure (OCI) utilizando Terraform.
+Este proyecto tiene como objetivo definir y preparar una infraestructura en Oracle Cloud Infrastructure (OCI) utilizando Terraform.
 
-La arquitectura contempla dos máquinas virtuales:
+La arquitectura contempla una máquina virtual pública para alojar una aplicación web desarrollada con Flask y un servicio MySQL ubicado en una subred privada.
 
-- **VM pública:** alojará una aplicación desarrollada con Flask.
-- **VM privada:** alojará una base de datos MySQL.
-
-La aplicación Flask permitirá ingresar nombres mediante un formulario y almacenarlos en la base de datos MySQL.
+La aplicación permitirá ingresar nombres mediante un formulario y almacenarlos en una base de datos MySQL.
 
 ## 2. Arquitectura planificada
 
 La infraestructura contempla:
 
 - Una Virtual Cloud Network (VCN).
-- Una subred pública para Flask.
+- Una subred pública para la aplicación Flask.
 - Una subred privada para MySQL.
 - Un Internet Gateway.
-- Un NAT Gateway.
-- Tablas de rutas públicas y privadas.
+- Una tabla de rutas pública.
+- Una tabla de rutas privada.
 - Listas de seguridad para controlar el tráfico.
 - Una máquina virtual pública.
-- Una máquina virtual privada.
+- Un servicio MySQL DB System en la subred privada.
 
-## 3. Configuración de las máquinas virtuales
+**Nota:** Actualmente no se incluye un NAT Gateway en la configuración.
 
-| Máquina virtual | Función | Shape | OCPU | RAM |
-|---|---|---|---:|---:|
-| VM Flask | Aplicación web | VM.Standard.A1.Flex | 1 | 6 GB |
-| VM MySQL | Base de datos | VM.Standard.A1.Flex | 1 | 6 GB |
+## 3. Configuración de los recursos
 
-La máquina virtual de MySQL se configurará sin dirección IP pública.
+| Recurso | Función | Configuración |
+|---|---|---|
+| VM Flask | Alojar la aplicación web | VM.Standard.A1.Flex |
+| OCPU de Flask | Capacidad de procesamiento | 1 |
+| RAM de Flask | Memoria | 6 GB |
+| Disco de arranque | Almacenamiento de Flask | 50 GB |
+| MySQL DB System | Servicio de base de datos | MySQL.Free |
+| Almacenamiento MySQL | Almacenamiento de base de datos | 50 GB |
+
+La máquina virtual Flask tendrá una dirección IP pública. El servicio MySQL estará ubicado en la subred privada y no tendrá acceso público directo.
 
 ## 4. Configuración de red y seguridad
 
-- VCN: `10.0.0.0/16`
-- Subred pública: `10.0.1.0/24`
-- Subred privada: `10.0.2.0/24`
-- Puerto 22: SSH restringido a la IP pública autorizada.
-- Puerto 80: acceso HTTP a la aplicación.
-- Puerto 3306: acceso a MySQL desde la subred pública.
-- NAT Gateway: salida a Internet para los recursos de la subred privada.
-- Internet Gateway: conexión a Internet para la subred pública.
+| Elemento | Configuración |
+|---|---|
+| Región OCI | us-phoenix-1 |
+| VCN | 10.0.0.0/16 |
+| Subred pública | 10.0.1.0/24 |
+| Subred privada | 10.0.2.0/24 |
+| Puerto 22 | SSH restringido a una IP autorizada |
+| Puerto 80 | Acceso HTTP a la aplicación |
+| Puerto 3306 | Acceso MySQL desde la subred pública |
+| Internet Gateway | Conectividad de la subred pública |
 
 ## 5. Archivos del proyecto
 
 | Archivo | Descripción |
 |---|---|
 | `provider.tf` | Configuración del proveedor OCI. |
-| `variables.tf` | Variables utilizadas por Terraform. |
-| `network.tf` | Configuración de la VCN, subredes, gateways y seguridad. |
-| `compute.tf` | Configuración de las máquinas virtuales. |
-| `terraform.tfvars.example` | Ejemplo de variables necesarias. |
-| `.gitignore` | Archivos que no deben subirse al repositorio. |
+| `variables.tf` | Declaración de variables de Terraform. |
+| `network.tf` | Configuración de la VCN, subredes, gateway, rutas y seguridad. |
+| `compute.tf` | Configuración de la máquina virtual Flask. |
+| `database.tf` | Configuración del servicio MySQL DB System. |
+| `outputs.tf` | Valores de salida de los recursos. |
+| `terraform.tfvars.example` | Ejemplo de las variables necesarias. |
+| `.gitignore` | Archivos y carpetas excluidos de Git. |
 | `.terraform.lock.hcl` | Versiones bloqueadas de los proveedores. |
 
-## 6. Estado actual del proyecto
+## 6. Requisitos
 
-### Completado
+- Cuenta de Oracle Cloud Infrastructure.
+- Terraform instalado.
+- Git instalado.
+- Credenciales OCI configuradas localmente.
+- Clave API de OCI configurada en el equipo.
 
-- Configuración del proveedor OCI.
-- Configuración de autenticación mediante API Key.
-- Definición de variables.
-- Configuración de la red virtual.
-- Configuración de subredes públicas y privadas.
-- Configuración de Internet Gateway y NAT Gateway.
-- Configuración de las reglas de seguridad.
-- Definición de las dos máquinas virtuales.
-- Validación de la configuración mediante `terraform validate`.
-- Generación del plan mediante `terraform plan`.
+Cada integrante debe configurar sus propias credenciales y completar sus propias variables locales.
 
-Resultado de la última planificación:
+**Importante:** No se deben compartir ni subir al repositorio claves privadas, archivos `.pem`, credenciales, archivos `terraform.tfvars` ni estados de Terraform.
 
-`Plan: 11 to add, 0 to change, 0 to destroy.`
+## 7. Preparación del proyecto
 
-**Importante:** este resultado indica que Terraform ha preparado un plan para crear 11 recursos. La infraestructura todavía no ha sido desplegada.
+Después de clonar el repositorio, ejecutar los siguientes comandos desde la carpeta del proyecto:
 
-## 7. Tareas pendientes
-
-1. Revisar la elegibilidad y los posibles costos de los recursos en OCI.
-2. Desplegar la infraestructura.
-3. Verificar el funcionamiento de ambas máquinas virtuales.
-4. Instalar y configurar MySQL.
-5. Desarrollar y configurar la aplicación Flask.
-6. Conectar Flask con MySQL.
-7. Realizar las pruebas de funcionamiento.
-8. Tomar las capturas de evidencia del proyecto.
-
-## 8. Herramientas utilizadas
-
-- Oracle Cloud Infrastructure (OCI).
-- Terraform.
-- Windows PowerShell.
-- Oracle Linux 9.
-- Python.
-- Flask.
-- MySQL.
-- Git y GitHub.
+```powershell
+terraform init
+terraform fmt
+terraform validate
+terraform plan
