@@ -39,3 +39,18 @@ variable "mysql_admin_password" {
   sensitive = true
   default   = null
 }
+
+variable "ssh_allowed_cidrs" {
+  description = "IPs con permiso SSH, formato x.x.x.x/32"
+  type        = list(string)
+}
+
+variable "vm_ad_index" {
+  type    = number
+  default = 0
+}
+
+variable "db_ad_index" {
+  type    = number
+  default = 0
+}

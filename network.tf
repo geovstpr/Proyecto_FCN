@@ -41,15 +41,20 @@ resource "oci_core_security_list" "public" {
     protocol    = "all"
   }
 
-  ingress_security_rules {
-    source   = "201.207.239.187/32"
-    protocol = "6"
-    tcp_options {
-      min = 22
-      max = 22
+  # SSH solo desde las IP de la variable ssh_allowed_cidrs
+  dynamic "ingress_security_rules" {
+    for_each = var.ssh_allowed_cidrs
+    content {
+      source   = ingress_security_rules.value
+      protocol = "6"
+      tcp_options {
+        min = 22
+        max = 22
+      }
     }
   }
 
+  # HTTP desde cualquier lugar
   ingress_security_rules {
     source   = "0.0.0.0/0"
     protocol = "6"
@@ -70,6 +75,7 @@ resource "oci_core_security_list" "private" {
     protocol    = "all"
   }
 
+  # MySQL solo desde la subred publica
   ingress_security_rules {
     source   = var.public_subnet_cidr
     protocol = "6"

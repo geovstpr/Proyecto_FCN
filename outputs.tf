@@ -22,3 +22,11 @@ output "mysql_db_system_name" {
   description = "Nombre del sistema MySQL"
   value       = oci_mysql_mysql_db_system.mysql_db.display_name
 }
+
+output "mysql_private_ip" {
+  value = oci_mysql_mysql_db_system.mysql_db.ip_address
+}
+
+output "mysql_port" {
+  value = oci_mysql_mysql_db_system.mysql_db.port
+}
