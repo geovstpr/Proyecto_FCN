@@ -53,7 +53,7 @@ resource "oci_core_security_list" "public" {
   }
 
   ingress_security_rules {
-    source   = "0.0.0.0/0"
+    source   = "201.207.239.187/32"
     protocol = "6"
     tcp_options {
       min = 22
@@ -77,7 +77,7 @@ resource "oci_core_security_list" "private" {
   display_name   = "sl-privada"
 
   egress_security_rules {
-    destination = var.vcn_cidr
+    destination = "0.0.0.0/0"
     protocol    = "all"
   }
 
