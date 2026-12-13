@@ -4,7 +4,8 @@ data "oci_identity_availability_domains" "ads" {
   compartment_id = var.compartment_ocid
 }
 
-# Buscar una imagen compatible de Ubuntu 20.04 para Amperedata "oci_core_images" "ubuntu_20" {
+# Buscar una imagen compatible de Ubuntu 20.04 para Ampere
+data "oci_core_images" "ubuntu_20" {
   compartment_id           = var.compartment_ocid
   operating_system         = "Canonical Ubuntu"
   operating_system_version = "20.04"
@@ -27,8 +28,10 @@ resource "oci_core_instance" "vm_flask" {
   }
 
   source_details {
-    source_type = "image"
-    source_id   = data.oci_core_images.ubuntu_20.images[0].id
+    source_type             = "image"
+    source_id               = data.oci_core_images.ubuntu_20.images[0].id
+    boot_volume_size_in_gbs = 50
+    boot_volume_vpus_per_gb = 10
   }
 
   create_vnic_details {
