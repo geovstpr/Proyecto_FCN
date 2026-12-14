@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de nombres</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 3rem auto; padding: 0 1rem; }
+    input, button { padding: .5rem; font-size: 1rem; }
+    .ok { color: #1a7f37; }
+    .error { color: #b3261e; }
+    li { margin: .25rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Registro de nombres</h1>
+  <form method="post">
+    <input type="text" name="nombre" placeholder="Tu nombre" maxlength="100" required>
+    <button type="submit">Guardar</button>
+  </form>
+  {% if mensaje %}<p class="ok">{{ mensaje }}</p>{% endif %}
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <h2>Ultimos registros</h2>
+  <ul>
+    {% for nombre, creado in registros %}
+      <li>{{ nombre }} <small>({{ creado }})</small></li>
+    {% else %}
+      <li>Todavia no hay nombres guardados.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
