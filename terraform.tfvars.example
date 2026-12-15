@@ -1,17 +1,11 @@
-﻿# OCID del compartment de OCI
-compartment_ocid = "REEMPLAZAR_CON_TU_OCID"
-
-# Configuracion regional
-region         = "us-phoenix-1"
-config_profile = "DEFAULT"
-
-# Configuracion de red
-vcn_cidr           = "10.0.0.0/16"
-public_subnet_cidr = "10.0.1.0/24"
-private_subnet_cidr = "10.0.2.0/24"
-
-# Clave PUBLICA SSH (no colocar la clave privada)
-ssh_public_key = "REEMPLAZAR_CON_TU_CLAVE_PUBLICA_SSH"
-
-# Contraseña propia para el administrador de MySQL
-mysql_admin_password = "REEMPLAZAR_CON_TU_PROPIA_CONTRASENA"
+﻿compartment_ocid     = "OCID_DE_TU_TENANCY"
+region               = "us-phoenix-1"
+config_profile       = "DEFAULT"
+vcn_cidr             = "10.0.0.0/16"
+public_subnet_cidr   = "10.0.1.0/24"
+private_subnet_cidr  = "10.0.2.0/24"
+ssh_public_key       = "ssh-rsa AAAA... (tu llave publica)"
+ssh_allowed_cidrs    = ["TU.IP.PUBLICA/32"]
+mysql_admin_password = "CAMBIAR_8_a_32_caracteres"
+vm_ad_index          = 0
+db_ad_index          = 0

@@ -30,3 +30,7 @@ output "mysql_private_ip" {
 output "mysql_port" {
   value = oci_mysql_mysql_db_system.mysql_db.port
 }
+
+output "vm_public_ip" {
+  value = oci_core_instance.vm_flask.public_ip
+}
